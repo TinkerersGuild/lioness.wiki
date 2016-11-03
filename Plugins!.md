@@ -1,16 +1,16 @@
 You too can write a plugin! The format for plugins is:
 
-from plugins.base import PluginResponse, Plugin
-import sys
+    from plugins.base import PluginResponse, Plugin
+    import sys
 
-class <plugin>(Plugin):
-
-    def __init__(self, dbconn):
+    class <plugin>(Plugin):
+ 
+        def __init__(self, dbconn):
             self.keyword = "<plugin>"
             self.dbconn = dbconn # optional
             self.response = PluginResponse()
             
-    def command(self, text):
+        def command(self, text):
             # args is currently a list of text arguments, it is anticipated 
             # that soon the first arg will be a user object for ACL
             self.response.setText("whatever")
